@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para María José 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:Arial, Helvetica, sans-serif;
+    overflow:hidden;
+}
+
+/* Carta cerrada */
+.envelope{
+    width:200px;
+    height:130px;
+    background:#fff;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:0.5s;
+}
+
+.envelope:hover{
+    transform:scale(1.05);
+}
+
+.envelope::before{
+    content:"💌";
+    font-size:50px;
+}
+
+/* Carta abierta */
+.card{
+    display:none;
+    text-align:center;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    animation:fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+h1{
+    color:#ff4b7d;
+}
+
+.buttons{
+    margin-top:20px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+    cursor:pointer;
+    margin:5px;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff4b7d;
+    color:white;
+}
+
+.no{
+    background:#ccc;
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openCard()"></div>
+
+<div class="card" id="card">
+    <h1>María José 💖</h1>
+    <p>¿Quieres ser mi Valentine?</p>
+    <p>Con cariño, Fidel 💌</p>
+
+    <div class="buttons">
+        <button class="yes" onclick="yesAnswer()">Sí 💕</button>
+        <button class="no" id="noBtn" onmouseover="moveNo()">No 😅</button>
+    </div>
+</div>
+
+<script>
+function openCard(){
+    document.querySelector(".envelope").style.display="none";
+    document.getElementById("card").style.display="block";
+}
+
+/* Botón No que se mueve */
+function moveNo(){
+    let btn = document.getElementById("noBtn");
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    btn.style.position="absolute";
+    btn.style.left=x+"px";
+    btn.style.top=y+"px";
+}
+
+/* Si responde que sí */
+function yesAnswer(){
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff9a9e,#fad0c4);">
+        <h1 style="color:white;text-align:center;font-size:40px;">
+        💖 Te quiero Majo 💖
+        </h1>
+    </div>
+    `;
+}
+
+/* Corazones flotando */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },5000);
+},500);
+</script>
+
+</body>
+</html>
